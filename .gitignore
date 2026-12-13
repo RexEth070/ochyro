@@ -1,0 +1,41 @@
+# Private project brain / hackathon strategy notes
+brain/
+
+# Secrets, wallets, keys, and local env files
+.env
+.env.*
+*.key
+*.pem
+*mnemonic*
+*seed*
+keybase/
+.gnokey/
+
+# Compiled binaries & build artifacts
+*.exe
+*.out
+*.test
+bin/
+dist/
+/ochyro
+/ochyro-mcp
+*.tsbuildinfo
+
+# Go workspace / local caches
+*.coverprofile
+coverage.html
+
+# Node / Web UI (Phase 5)
+web/node_modules/
+web/.next/
+web/out/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local Windows gno dependency cache
+gno/_deps/

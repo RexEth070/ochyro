@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Swiss Editorial Daylight */
+    --background: 40 20% 98%;
+    --foreground: 24 10% 8%;
+    --card: 40 16% 96%;
+    --card-foreground: 24 10% 8%;
+    --secondary: 36 12% 92%;
+    --secondary-foreground: 24 10% 12%;
+    --muted: 36 10% 93%;
+    --muted-foreground: 24 6% 42%;
+    --border: 30 8% 86%;
+    /* Rich Burnt Orange accent (zero green, zero purple) */
+    --primary: 20 88% 46%;
+    --primary-foreground: 0 0% 100%;
+    --success: 20 88% 46%;
+    --destructive: 0 70% 48%;
+    --destructive-foreground: 0 0% 98%;
+  }
+
+  .dark {
+    /* Direction C: Deep Warm Carbon Black (#09090B) + Hairline Rules (#222225) */
+    --background: 240 10% 3.9%;
+    --foreground: 36 15% 94%;
+    --card: 240 6% 7%;
+    --card-foreground: 36 15% 94%;
+    --secondary: 240 5% 11%;
+    --secondary-foreground: 36 15% 94%;
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 4% 56%;
+    --border: 240 5% 15%;
+    /* Rich Burnt Orange (#EA580C) */
+    --primary: 21 90% 48%;
+    --primary-foreground: 0 0% 100%;
+    --success: 21 90% 48%;
+    --destructive: 0 68% 58%;
+    --destructive-foreground: 0 0% 98%;
+  }
+
+  body {
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 1.5px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+}
+
+/* Sculptural obsidian & burnt-orange beveled hardware key surface */
+.key-fob-shell {
+  background:
+    radial-gradient(
+      260px circle at var(--mx, 30%) var(--my, 25%),
+      hsl(var(--primary) / 0.18),
+      transparent 65%
+    ),
+    linear-gradient(155deg, #1b1b1f 0%, #0e0e11 58%, #151210 100%);
+  box-shadow:
+    0 32px 70px -20px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(234, 88, 12, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset -3px -3px 0 rgba(234, 88, 12, 0.22);
+}
+
+.grain {
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes ochyro-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: ochyro-float 6.5s ease-in-out infinite;
+}
+
+@keyframes ochyro-pulse-pass {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes ochyro-pulse-block {
+  0% {
+    transform: translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(132px);
+    opacity: 1;
+  }
+  78% {
+    transform: translateX(118px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(118px);
+    opacity: 0;
+  }
+}
+
+@keyframes ochyro-shield-flash {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ochyro-block-dot {
+  animation: ochyro-pulse-block 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ochyro-wall-pulse {
+  animation: ochyro-shield-flash 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .ochyro-block-dot,
+  .ochyro-wall-pulse {
+    animation: none;
+  }
+}

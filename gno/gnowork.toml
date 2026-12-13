@@ -1,0 +1,14 @@
+gno = "0.9"
+
+use (
+	./p/policy
+	./r/trade
+	./_deps/p/nt/avl/v0
+	./_deps/p/nt/testutils/v0
+	./_deps/p/nt/uassert/v0
+	./_deps/p/nt/ufmt/v0
+	./_deps/p/onbloc/diff
+	./_deps/r/gnoland/wugnot
+	./_deps/r/gnoswap/gns
+	./_deps/r/gnoswap/router
+)
