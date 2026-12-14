@@ -255,19 +255,15 @@ async function sendAdenaTx(messages: AdenaContractMsg[], memo: string): Promise<
 
   const normalizedMessages: AdenaContractMsg[] = messages.map((m) =>
     m.type === '/vm.m_call' && !m.value.max_deposit
-      ? { ...m, value: { ...m.value, max_deposit: '2000000ugnot' } }
+      ? { ...m, value: { ...m.value, max_deposit: '800000ugnot' } }
       : m,
   );
 
   const res = await adena.DoContract({
     messages: normalizedMessages,
-    gasFee: 2_000_000,
+    gasFee: 100_000,
     gasWanted: 35_000_000,
     memo,
-    networkInfo: {
-      chainId: DEFAULT_CHAIN_ID,
-      rpcUrl: FALLBACK_RPC_URL,
-    },
   });
   if (res.status === 'failure' || (res.code !== 0 && res.status !== 'success')) {
     throw new Error(res.message || 'Transaction canceled or failed in Adena');
