@@ -352,8 +352,8 @@ export async function executeBotSwapOnChain(opts: {
       opts.memo,
     ],
     memo: 'Ochyro Trade-Only Bot Swap',
-    gasWanted: 25_000_000,
-    gasFeeAmount: 150_000,
+    gasWanted: 200_000_000,
+    gasFeeAmount: 500_000,
   });
 
   // Return format: ("SWAPPED:e5:396510" string)

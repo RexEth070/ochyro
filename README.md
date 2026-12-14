@@ -10,13 +10,13 @@
 
 ### For Judges — No Wallet Needed (30-Second Check)
 
+- **Inspect the Live GnoSwap Trade Vault on `onyx-1`:** [`onyx.testnets.gno.land/r/nym-ochyro001/trade`](https://onyx.testnets.gno.land/r/nym-ochyro001/trade) *(GPAS Approved & Active — Live Vault `v1`: `4.50 GNOT · 1.951 GNS`)*
 - **Inspect the Live Policy Engine on `onyx-1`:** [`onyx.testnets.gno.land/p/nym-ochyro001/policy`](https://onyx.testnets.gno.land/p/nym-ochyro001/policy) *(Active & Live — Block `#1,714,745`)*
-- **Verify the GnoSwap Trade Vault On-Chain Submission:** `gno.land/r/nym-ochyro001/trade` *(Block `#1,802,861`, TX `BH7A1uzHAy9tOFG5SSFpPRVnKmvC7Y9XXxI0pBYKk5o=`, queued under Onyx GPAS `inert` policy awaiting `MsgEnablePackage`)*
 - **Run All 13 Gno Smart Contract Tests Locally (5 seconds, no keys):**
   ```bash
   cd gno && gno test -v ./p/policy ./r/trade
   ```
-- **Inspect Vault State From Your Terminal (zero keys):**
+- **Inspect Live Vault `v1` Directly From Your Terminal (zero keys):**
   ```bash
   go run ./cmd/ochyro status -vault v1
   ```
@@ -87,15 +87,17 @@ On-chain, traders are forced into an impossible choice:
 
 ---
 
-## Proof It Works (On-Chain `onyx-1` + Automated Tests)
+## Proof It Works (Live On-Chain `onyx-1` Transactions + Automated Tests)
 
-| Proof Item | Details | Verifiable Reference |
+| Proof Item | Details | Verifiable On-Chain Reference (`onyx-1`) |
 | :--- | :--- | :--- |
-| **Pure Policy Package (Live)** | `gno.land/p/nym-ochyro001/policy` — weighted 2-bucket sliding window, allowlist, expiry, cooldown (12/12 unit tests passing) | [`onyx.testnets.gno.land/p/nym-ochyro001/policy`](https://onyx.testnets.gno.land/p/nym-ochyro001/policy) · Block `#1,714,745` |
-| **GnoSwap Trade Vault (Submitted)** | `gno.land/r/nym-ochyro001/trade` — `BotSwap`, `Withdraw`, `GrantBotKey`, `RevokeBotKey`, `FreezeVault`, `SimulateBotSwap` | Block `#1,802,861` · TX `BH7A1uzHAy9tOFG5SSFpPRVnKmvC7Y9XXxI0pBYKk5o=` *(queued under Onyx GPAS `inert` mode awaiting `MsgEnablePackage`)* |
-| **Live `wugnot` Vault Funding** | `5.00 GNOT → wugnot` live on `onyx-1` | Block `#1,802,876` · TX `mQUJ8O+N6Tozpy1Muwqg0qfhNrhbg961AvWZMiaiSmA=` |
-| **Gno Smart Contract Suite** | 13/13 test suites passing (`GNOT → GNS`, `GNS → GNOT` GNOT-denominated cap math, anti-sandwich slippage guard, `ERR_WITHDRAW_FORBIDDEN`, `ERR_PAIR_DENIED`, `ERR_TX_CAP`, `RevokeBotKey`, Owner `Withdraw`) | `cd gno && gno test -v ./p/policy ./r/trade` |
-| **Go CLI & Web Build CI** | `go vet ./...`, `go test -v ./...`, `tsc -b && vite build` | Automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| **Pure Policy Package (Live)** | `gno.land/p/nym-ochyro001/policy` — weighted 2-bucket sliding window, allowlist, expiry, cooldown (12/12 tests) | [`onyx.testnets.gno.land/p/nym-ochyro001/policy`](https://onyx.testnets.gno.land/p/nym-ochyro001/policy) · Block `#1,714,745` |
+| **GnoSwap Trade Vault (GPAS Approved & Live)** | `gno.land/r/nym-ochyro001/trade` — `BotSwap`, `Withdraw`, `GrantBotKey`, `RevokeBotKey`, `FreezeVault` | [`onyx.testnets.gno.land/r/nym-ochyro001/trade`](https://onyx.testnets.gno.land/r/nym-ochyro001/trade) · Block `#1,802,861` · TX `BH7A1uzHAy9tOFG5SSFpPRVnKmvC7Y9XXxI0pBYKk5o=` |
+| **Vault `v1` Created & Funded (`5.00 GNOT`)** | Wrapped `5.00 GNOT → wugnot` and created Vault `v1` owned by master wallet | Block `#1,861,460` · TX `XXGV/91SFZL50T/uk87iP8VfeGNZVnFPgipfdBN5uc4=` |
+| **Trade-Only Bot Key Issued** | Authorized `GnoSwap DCA Bot` (`2.00 GNOT/trade`, `10.00 GNOT/day`, `GNOT/GNS` & `GNS/GNOT`, `2%` max slippage, `Withdraw = NEVER`) | Block `#1,861,461` · TX `GYugheiBEfl/Yi14C6Pl0SngcZ4qeaaQqbiBeDgpqkY=` |
+| **REAL LIVE GnoSwap `BotSwap` (`0.50 GNOT → 1.951 GNS`)** | Bot swapped `500,000 wugnot` → `1,950,828 GNS` via live `r/gnoswap/router/v2` + `r/gnoswap/pool/v1`; 100% of `GNS` settled inside Vault `v1`, router allowance reset to `0` | [`onyx.testnets.gno.land/r/nym-ochyro001/trade:v/v1`](https://onyx.testnets.gno.land/r/nym-ochyro001/trade:v/v1) · Block `#1,861,493` · TX `0PaHzV0YLaRDM6D0tfpCEtg/NlgYu8utK27wF7xAx2k=` |
+| **Hacked Bot Withdrawal Blocked On-Chain** | Bot called `Withdraw("v1", "GNOT", 4000000)` → reverted with `ERR_WITHDRAW_FORBIDDEN` (`0.00 GNOT` lost), anchored in Vault `v1` audit log | Block `#1,861,479` · TX `SexVsvpPaBuWfB7D/0RyJj7E4WTlcQRH6FAHm1eI1k0=` |
+| **Gno Smart Contract Suite + Go/Web CI** | 13/13 Gno contract tests + `go vet` + `go test` + `tsc -b && vite build` | Automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 
 ---
 

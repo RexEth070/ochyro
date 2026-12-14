@@ -188,8 +188,8 @@ func runSwap(args []string) error {
 	res, err := client.CallRealm(ctx, rpc.TxOptions{
 		KeyName:   *keyName,
 		Password:  os.Getenv("OCHYRO_KEY_PASSWORD"),
-		GasFee:    "1500000ugnot",
-		GasWanted: 25_000_000,
+		GasFee:    "1000000ugnot",
+		GasWanted: 200_000_000,
 	}, "BotSwap", *vaultID, *tokenIn, *tokenOut, strconv.FormatInt(*amount, 10), strconv.FormatInt(*minOut, 10), *memo)
 	if err != nil {
 		return err
