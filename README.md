@@ -4,7 +4,7 @@
 
 **Exchange-style Trade-Only Bot Keys (`Trade = YES · Withdraw = NEVER`) for GnoSwap on Gno.land — 100% non-custodial, zero backend servers, zero user tracking.**
 
-**Live App:** [rexeth070.github.io/ochyro](https://rexeth070.github.io/ochyro/) · **Repository:** [RexEth070/ochyro](https://github.com/RexEth070/ochyro) · **Built for:** [Gnome Tavern Hackathon | Gno.land](https://dorahacks.io/hackathon/gnome-tavern/detail)
+**Demo Video:** [Watch 2:58 Demo on YouTube](https://youtu.be/Eln9cZyrYjY) · **Live App:** [rexeth070.github.io/ochyro](https://rexeth070.github.io/ochyro/) · **Repository:** [RexEth070/ochyro](https://github.com/RexEth070/ochyro) · **Built for:** [Gnome Tavern Hackathon | Gno.land](https://dorahacks.io/hackathon/gnome-tavern/detail)
 
 ---
 
